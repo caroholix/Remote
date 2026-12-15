@@ -25,6 +25,10 @@ jobs:
         run: |
           ${{ github.event.inputs.crd_command }} --pin=${{ github.event.inputs.pin }}
 
-      - name: Keep Windows Alive (Up to 5.5 Hours)
+      - name: Keep Windows Alive (Up to 2 Hours)
         run: |
-          Start-Sleep -Seconds 19800
+          for ($i = 1; $i -le 120; $i++) {
+            Write-Host "Session active: $i / 120 minutes"
+            Start-Sleep -Seconds 60
+          }
+
