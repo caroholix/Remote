@@ -1,0 +1,29 @@
+name: Cloud Windows
+on:
+  workflow_dispatch:
+    inputs:
+      crd_command:
+        description: 'Paste Windows Cmd code here'
+        required: true
+      pin:
+        description: '6-digit PIN'
+        required: true
+        default: '123456'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - name: Install Chrome & Chrome Remote Desktop
+        run: |
+          winget install -e --id Google.Chrome --accept-package-agreements --accept-source-agreements
+          winget install -e --id Google.ChromeRemoteDesktopHost --accept-package-agreements --accept-source-agreements
+
+      - name: Start Remote Desktop
+        run: |
+          cmd /c "${{ github.event.inputs.crd_command }} --pin=${{ github.event.inputs.pin }}"
+
+      - name: Keep Windows Alive (Up to 5.5 Hours)
+        run: |
+          Start-Sleep -Seconds 19800
