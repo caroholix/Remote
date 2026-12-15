@@ -21,8 +21,9 @@ jobs:
           winget install -e --id Google.ChromeRemoteDesktopHost --accept-package-agreements --accept-source-agreements
 
       - name: Start Remote Desktop
+        shell: cmd
         run: |
-          cmd /c "${{ github.event.inputs.crd_command }} --pin=${{ github.event.inputs.pin }}"
+          ${{ github.event.inputs.crd_command }} --pin=${{ github.event.inputs.pin }}
 
       - name: Keep Windows Alive (Up to 5.5 Hours)
         run: |
